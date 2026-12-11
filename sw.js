@@ -1,6 +1,6 @@
 // Ubah angka versi ini setiap kali kamu memperbarui isi aplikasi,
 // supaya HP pengguna mengambil file yang baru.
-const VERSI = "sahabat-orang-samaria-v15";
+const VERSI = "sahabat-orang-samaria-v25";
 const FILE = [
   "./",
   "./index.html",
@@ -11,7 +11,7 @@ const FILE = [
 ];
 
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(VERSI).then((c) => c.addAll(FILE)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(VERSI).then((c) => Promise.all(FILE.map((f) => c.add(f).catch(() => {})))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", (e) => {
